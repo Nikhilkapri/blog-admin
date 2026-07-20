@@ -1,8 +1,11 @@
+# Ignore dependencies
 node_modules/
+
+# Ignore environment variables
 .env
-dist/
-build/
-uploads/*
-!uploads/.gitkeep
-*.log
-.DS_Store
+server/.env
+client/.env
+
+# Ignore uploaded images/files
+server/uploads/*
+!server/uploads/.gitkeep
