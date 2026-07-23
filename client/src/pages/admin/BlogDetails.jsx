@@ -11,6 +11,7 @@ import { blogService } from "../../services/api";
 import "./BlogDetails.css";
 
 export default function BlogDetails() {
+  const BACKEND_URL = import.meta.env.VITE_API_URL.replace("/api", "");
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -19,23 +20,23 @@ export default function BlogDetails() {
   const [blog, setBlog] = useState(null);
   const [loading, setLoading] = useState(true);
 
-useEffect(() => {
-  if (fetched.current) return;
-  fetched.current = true;
+  useEffect(() => {
+    if (fetched.current) return;
+    fetched.current = true;
 
-  const fetchBlog = async () => {
-    try {
-      const { data } = await blogService.getById(id);
-      setBlog(data.data);
-    } catch (err) {
-      toast.error(err.message || "Failed to load blog");
-    } finally {
-      setLoading(false);
-    }
-  };
+    const fetchBlog = async () => {
+      try {
+        const { data } = await blogService.getById(id);
+        setBlog(data.data);
+      } catch (err) {
+        toast.error(err.message || "Failed to load blog");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  fetchBlog();
-}, [id]);
+    fetchBlog();
+  }, [id]);
 
   if (loading) {
     return (
@@ -65,7 +66,13 @@ useEffect(() => {
 
       {blog.image && (
         <div className="blog-banner">
-          <img src={blog.image} alt={blog.title} />
+          <img
+            src={`${BACKEND_URL}${blog.image}`}
+            alt={blog.title}
+            onError={(e) => {
+              e.target.src = "/placeholder.jpg";
+            }}
+          />
         </div>
       )}
 

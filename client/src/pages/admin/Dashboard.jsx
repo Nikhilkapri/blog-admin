@@ -9,6 +9,7 @@ import DashboardCard from '../../components/admin/DashboardCard';
 import './Dashboard.css';
 
 export default function Dashboard() {
+  const BACKEND_URL = import.meta.env.VITE_API_URL.replace("/api", "");
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -84,9 +85,16 @@ export default function Dashboard() {
                 <div key={blog._id} className="recent-blog-row">
                   <div className="recent-blog-thumb">
                     {blog.image ? (
-                      <img src={blog.image} alt={blog.title} />
+
+                    <img
+                      src={`${BACKEND_URL}${blog.image}`}
+                      alt={blog.title}
+                      onError={(e) => {
+                        e.target.src = "/placeholder.jpg";
+                      }}
+                    />
                     ) : (
-                      <div className="thumb-placeholder"><MdArticle /></div>
+                    <div className="thumb-placeholder"><MdArticle /></div>
                     )}
                   </div>
                   <div className="recent-blog-info">
