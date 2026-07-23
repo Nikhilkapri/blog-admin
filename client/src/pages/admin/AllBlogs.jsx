@@ -10,6 +10,7 @@ import './AllBlogs.css';
 const LIMIT = 10;
 
 export default function AllBlogs() {
+  const BACKEND_URL = import.meta.env.VITE_API_URL.replace("/api", "");
   const [blogs, setBlogs] = useState([]);
   const [categories, setCategories] = useState([]);
   const role = localStorage.getItem("role");
@@ -130,10 +131,15 @@ export default function AllBlogs() {
                     <tr key={blog._id}>
                       <td>
                         <div className="blog-thumb">
+                      
                           {blog.image ? (
-                            <img src={blog.image} alt={blog.title} />
+
+                          <img
+                            src={`${BACKEND_URL}${blog.image}`}
+                            alt={blog.title}
+                          />
                           ) : (
-                            <div className="blog-thumb-placeholder">📝</div>
+                          <div className="blog-thumb-placeholder">📝</div>
                           )}
                         </div>
                       </td>
